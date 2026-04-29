@@ -5,319 +5,414 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Excel pour débutants</title>
 <style>
-  :root {
-    --green: #1D9E75;
-    --green-light: #E1F5EE;
-    --green-border: #9FE1CB;
-    --green-dark: #085041;
-    --green-mid: #0F6E56;
-    --text: #1a1a1a;
-    --text-muted: #6b7280;
-    --bg: #ffffff;
-    --bg-sec: #f9fafb;
-    --border: #e5e7eb;
-    --border-med: #d1d5db;
-    --radius: 10px;
-    --radius-sm: 7px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; font-size: 15px; color: var(--text); background: #f3f4f6; min-height: 100vh; }
+:root{--g:#1D9E75;--gl:#E1F5EE;--gb:#9FE1CB;--gd:#085041;--gm:#0F6E56;--t:#1a1a1a;--tm:#6b7280;--bg:#fff;--bgs:#f9fafb;--bd:#e5e7eb;--bdm:#d1d5db;--r:10px;--rs:7px;--red-bg:#FEF2F2;--red-bd:#FCA5A5;--red-t:#7F1D1D;--amber-bg:#FFFBEB;--amber-bd:#FCD34D;--amber-t:#78350F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;color:var(--t);background:#f3f4f6;min-height:100vh}
+.app{max-width:860px;margin:0 auto;padding:16px}
+.card{background:var(--bg);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.header{padding:13px 18px;border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;background:var(--bgs)}
+.logo{width:32px;height:32px;background:var(--g);border-radius:7px;display:flex;align-items:center;justify-content:center;color:white;font-size:13px;font-weight:700;flex-shrink:0}
+.hinfo{margin-left:10px}
+.htitle{font-size:15px;font-weight:600}
+.hsub{font-size:12px;color:var(--tm);margin-top:1px}
+.dots{display:flex;gap:3px;flex-wrap:wrap;max-width:200px;justify-content:flex-end}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--bdm);transition:background .2s}
+.dot.done{background:var(--g)}
+.body{display:flex;min-height:560px}
+.sidebar{width:185px;border-right:1px solid var(--bd);flex-shrink:0;background:var(--bgs);overflow-y:auto;max-height:560px}
+.ni{padding:9px 13px;cursor:pointer;border-bottom:1px solid var(--bd);display:flex;align-items:flex-start;gap:8px;transition:background .1s}
+.ni:hover{background:var(--bg)}
+.ni.active{background:var(--bg);border-left:2.5px solid var(--g)}
+.ni.done .nn{background:var(--gl);border-color:var(--gb);color:var(--gd);font-size:10px}
+.ni.active .nn{background:var(--g);border-color:var(--g);color:white}
+.nn{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--bdm);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tm);flex-shrink:0;margin-top:1px}
+.nl{font-size:12px;line-height:1.35;color:var(--tm)}
+.ni.active .nl{color:var(--t);font-weight:500}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--bd);flex-shrink:0}
+.tab{padding:10px 15px;font-size:13px;color:var(--tm);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .1s}
+.tab:hover{color:var(--t)}
+.tab.active{color:var(--gm);border-bottom-color:var(--g);font-weight:500}
+.pane{flex:1;overflow-y:auto;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 
-  /* Layout */
-  .app { max-width: 820px; margin: 0 auto; padding: 16px; }
-  .card { background: var(--bg); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+/* Lesson */
+.sc{font-size:12px;color:var(--tm)}
+.lh{font-size:20px;font-weight:600;margin-top:2px}
+.bt{font-size:14px;line-height:1.9}
+.bt b{font-weight:600}
+.bt ul{padding-left:1.2rem;margin:6px 0}
+.bt li{margin-bottom:3px}
+.tip{background:var(--gl);border:1px solid var(--gb);border-radius:var(--rs);padding:11px 15px;font-size:13px;color:var(--gd);line-height:1.7}
+.sl{font-size:11px;font-weight:600;color:var(--tm);letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.formula{background:var(--bgs);border:1px solid var(--bd);border-radius:var(--rs);padding:8px 14px;font-family:'Courier New',monospace;font-size:14px;color:var(--gm);display:inline-block;margin:2px 0}
+.formula-block{background:var(--bgs);border:1px solid var(--bd);border-radius:var(--rs);padding:10px 14px;font-family:'Courier New',monospace;font-size:13px;color:var(--gm);line-height:1.9}
+.xg{border-collapse:collapse;font-size:13px}
+.xg th{background:var(--bgs);color:var(--tm);font-weight:500;padding:5px 12px;border:1px solid var(--bd);font-size:12px;text-align:center}
+.xg td{border:1px solid var(--bd);padding:5px 12px;background:var(--bg)}
+.xg td.rh{background:var(--bgs);color:var(--tm);font-size:12px;text-align:center;font-weight:500}
+.xg td.ac{background:var(--gl);border:2px solid var(--g)}
+.xg td.fc{color:var(--gm);font-family:'Courier New',monospace;font-weight:600}
+.xg td.rc{background:var(--gl);color:var(--gd);font-weight:600}
+.xg td.hdr{background:#E1F5EE;font-weight:600;color:var(--gd)}
+.try-zone{background:var(--bgs);border:1px solid var(--bd);border-radius:var(--rs);padding:14px}
+.tgrid{display:grid;grid-template-columns:26px repeat(3,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:5px;overflow:hidden}
+.tc{background:var(--bg);padding:5px 8px;min-height:28px;display:flex;align-items:center;font-size:13px;color:var(--t)}
+.tc.h{background:var(--bgs);justify-content:center;font-size:11px;color:var(--tm);font-weight:500}
+.tc.e{outline:none;cursor:text}
+.tc.e:focus{background:var(--gl);outline:2px solid var(--g);z-index:1}
+.try-fb{font-size:13px;color:var(--tm);margin-top:8px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.info-box{background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:var(--rs);padding:10px 14px;font-size:13px;color:var(--amber-t);line-height:1.7}
 
-  /* Header */
-  .header { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--bg-sec); }
-  .logo { width: 32px; height: 32px; background: var(--green); border-radius: 7px; display: flex; align-items: center; justify-content: center; color: white; font-size: 13px; font-weight: 600; flex-shrink: 0; }
-  .header-info { margin-left: 10px; }
-  .header-title { font-size: 15px; font-weight: 600; }
-  .header-sub { font-size: 12px; color: var(--text-muted); margin-top: 1px; }
-  .dots { display: flex; gap: 4px; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border-med); transition: background .2s; }
-  .dot.done { background: var(--green); }
+/* Quiz */
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.quiz-progress{font-size:12px;color:var(--tm)}
+.quiz-score-bar{height:4px;background:var(--bd);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.quiz-score-fill{height:4px;background:var(--g);border-radius:2px;transition:width .3s}
+.qwrap{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.qbody{padding:16px 18px}
+.qq{font-size:14px;font-weight:600;line-height:1.5;margin-bottom:12px}
+.qhint{display:inline-block;font-size:12px;color:var(--gm);cursor:pointer;margin-bottom:10px;text-decoration:underline;text-underline-offset:2px}
+.hint-box{background:var(--amber-bg);border:1px solid var(--amber-bd);border-radius:var(--rs);padding:9px 13px;font-size:13px;color:var(--amber-t);margin-bottom:10px;line-height:1.6}
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{padding:10px 14px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bgs);cursor:pointer;font-size:13px;text-align:left;transition:all .12s;line-height:1.4;display:flex;align-items:flex-start;gap:10px}
+.opt:not([disabled]):hover{border-color:var(--g);background:var(--gl)}
+.opt.ok{background:var(--gl);border-color:var(--g);color:var(--gd)}
+.opt.ko{background:var(--red-bg);border-color:var(--red-bd);color:var(--red-t)}
+.opt-letter{width:22px;height:22px;border-radius:50%;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0;margin-top:1px}
+.opt.ok .opt-letter{background:var(--g);color:white}
+.opt.ko .opt-letter{background:var(--red-bd);color:var(--red-t)}
+.expl-box{padding:14px 18px;border-top:1px solid var(--bd);font-size:13px;line-height:1.7}
+.expl-box.ok{background:var(--gl);color:var(--gd)}
+.expl-box.ko{background:var(--red-bg);color:var(--red-t)}
+.expl-title{font-weight:600;margin-bottom:4px}
+.quiz-nav{display:flex;gap:8px;padding-top:4px;align-items:center}
+.score-card{background:var(--bg);border:1px solid var(--bd);border-radius:var(--r);padding:24px;text-align:center}
+.score-big{font-size:48px;font-weight:700;color:var(--g);margin:8px 0}
+.score-label{font-size:14px;color:var(--tm)}
+.score-msg{font-size:14px;margin:12px 0;line-height:1.6}
 
-  /* Body */
-  .body { display: flex; min-height: 540px; }
+/* Buttons */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;padding-top:4px}
+.btn{padding:9px 20px;background:var(--g);color:white;border:none;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn:hover{opacity:.88}
+.btn.sec{background:var(--bgs);color:var(--t);border:1px solid var(--bdm)}
 
-  /* Sidebar */
-  .sidebar { width: 185px; border-right: 1px solid var(--border); flex-shrink: 0; background: var(--bg-sec); }
-  .nav-item { padding: 10px 14px; cursor: pointer; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 9px; transition: background .1s; }
-  .nav-item:hover { background: var(--bg); }
-  .nav-item.active { background: var(--bg); border-left: 2.5px solid var(--green); }
-  .nav-num { width: 21px; height: 21px; border-radius: 50%; border: 1.5px solid var(--border-med); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted); flex-shrink: 0; margin-top: 1px; }
-  .nav-item.active .nav-num { background: var(--green); border-color: var(--green); color: white; }
-  .nav-item.done .nav-num { background: var(--green-light); border-color: var(--green-border); color: var(--green-dark); font-size: 10px; }
-  .nav-label { font-size: 12px; line-height: 1.35; color: var(--text-muted); }
-  .nav-item.active .nav-label { color: var(--text); font-weight: 500; }
+/* FAQ */
+.faq-search input{width:100%;padding:9px 13px;border:1px solid var(--bd);border-radius:var(--rs);font-size:13px;background:var(--bgs);color:var(--t)}
+.faq-search input:focus{outline:none;border-color:var(--g);background:var(--bg)}
+.faq-cat-label{font-size:11px;font-weight:600;color:var(--tm);letter-spacing:.07em;text-transform:uppercase;margin:8px 0 6px}
+.faq-item{border:1px solid var(--bd);border-radius:var(--rs);overflow:hidden;margin-bottom:6px}
+.faq-q{padding:10px 13px;font-size:13px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--bg);transition:background .1s;gap:8px;line-height:1.4}
+.faq-q:hover{background:var(--bgs)}
+.faq-q.open{background:var(--bgs);color:var(--gm)}
+.faq-chev{font-size:11px;color:var(--tm);flex-shrink:0;transition:transform .15s}
+.faq-chev.open{transform:rotate(180deg)}
+.faq-a{font-size:13px;line-height:1.8;padding:0 13px;max-height:0;overflow:hidden;transition:max-height .25s ease,padding .25s}
+.faq-a.open{max-height:400px;padding:10px 13px;border-top:1px solid var(--bd)}
+.faq-a code{background:var(--bgs);padding:1px 5px;border-radius:4px;font-family:'Courier New',monospace;font-size:12px;color:var(--gm)}
+.no-results{font-size:13px;color:var(--tm);padding:.75rem 0}
 
-  /* Main */
-  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
-  .tabs { display: flex; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-  .tab { padding: 10px 16px; font-size: 13px; color: var(--text-muted); cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color .1s; }
-  .tab:hover { color: var(--text); }
-  .tab.active { color: var(--green-mid); border-bottom-color: var(--green); font-weight: 500; }
-  .pane { flex: 1; overflow-y: auto; padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
-
-  /* Lesson */
-  .step-counter { font-size: 12px; color: var(--text-muted); }
-  .lesson-heading { font-size: 20px; font-weight: 600; margin-top: 2px; }
-  .body-text { font-size: 14px; line-height: 1.9; }
-  .body-text b { font-weight: 600; }
-  .tip { background: var(--green-light); border: 1px solid var(--green-border); border-radius: var(--radius-sm); padding: 11px 15px; font-size: 13px; color: var(--green-dark); line-height: 1.7; }
-  .sec-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: .07em; text-transform: uppercase; margin-bottom: 6px; }
-  .formula { background: var(--bg-sec); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 14px; font-family: 'Courier New', monospace; font-size: 14px; color: var(--green-mid); display: inline-block; }
-
-  /* Grid */
-  .xgrid { border-collapse: collapse; font-size: 13px; }
-  .xgrid th { background: var(--bg-sec); color: var(--text-muted); font-weight: 500; padding: 5px 12px; border: 1px solid var(--border); font-size: 12px; text-align: center; }
-  .xgrid td { border: 1px solid var(--border); padding: 5px 12px; background: var(--bg); }
-  .xgrid td.rh { background: var(--bg-sec); color: var(--text-muted); font-size: 12px; text-align: center; font-weight: 500; }
-  .xgrid td.ac { background: var(--green-light); border: 2px solid var(--green); }
-  .xgrid td.fc { color: var(--green-mid); font-family: 'Courier New', monospace; font-weight: 600; }
-  .xgrid td.rc { background: var(--green-light); color: var(--green-dark); font-weight: 600; }
-
-  /* Try it */
-  .try-zone { background: var(--bg-sec); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px; }
-  .tgrid { display: grid; grid-template-columns: 26px repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 5px; overflow: hidden; }
-  .tc { background: var(--bg); padding: 5px 8px; min-height: 28px; display: flex; align-items: center; font-size: 13px; color: var(--text); }
-  .tc.h { background: var(--bg-sec); justify-content: center; font-size: 11px; color: var(--text-muted); font-weight: 500; }
-  .tc.e { outline: none; cursor: text; }
-  .tc.e:focus { background: var(--green-light); outline: 2px solid var(--green); z-index: 1; }
-  .try-fb { font-size: 13px; color: var(--text-muted); margin-top: 8px; }
-
-  /* Quiz */
-  .quiz-wrap { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px; }
-  .quiz-q { font-size: 14px; font-weight: 600; margin-bottom: 11px; line-height: 1.5; }
-  .opts { display: flex; flex-direction: column; gap: 7px; }
-  .opt { padding: 9px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg-sec); cursor: pointer; font-size: 13px; text-align: left; transition: all .12s; line-height: 1.4; }
-  .opt:not([disabled]):hover { border-color: var(--green); background: var(--green-light); }
-  .opt.ok { background: var(--green-light); border-color: var(--green); color: var(--green-dark); }
-  .opt.ko { background: #FEF2F2; border-color: #FCA5A5; color: #7F1D1D; }
-  .fb { margin-top: 10px; padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; line-height: 1.6; }
-  .fb.ok { background: var(--green-light); color: var(--green-dark); }
-  .fb.ko { background: #FEF2F2; color: #7F1D1D; }
-
-  /* Buttons */
-  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
-  .btn { padding: 9px 20px; background: var(--green); color: white; border: none; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity .15s; }
-  .btn:hover { opacity: .88; }
-  .btn.sec { background: var(--bg-sec); color: var(--text); border: 1px solid var(--border-med); }
-
-  /* FAQ */
-  .faq-search input { width: 100%; padding: 9px 13px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13px; background: var(--bg-sec); color: var(--text); }
-  .faq-search input:focus { outline: none; border-color: var(--green); background: var(--bg); }
-  .faq-cat-label { font-size: 11px; font-weight: 600; color: var(--text-muted); letter-spacing: .07em; text-transform: uppercase; margin: 6px 0 8px; }
-  .faq-item { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; margin-bottom: 6px; }
-  .faq-q { padding: 10px 13px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; background: var(--bg); transition: background .1s; gap: 8px; line-height: 1.4; }
-  .faq-q:hover { background: var(--bg-sec); }
-  .faq-q.open { background: var(--bg-sec); color: var(--green-mid); }
-  .faq-chev { font-size: 11px; color: var(--text-muted); flex-shrink: 0; transition: transform .15s; }
-  .faq-chev.open { transform: rotate(180deg); }
-  .faq-a { font-size: 13px; line-height: 1.8; padding: 0 13px; max-height: 0; overflow: hidden; transition: max-height .2s ease, padding .2s; }
-  .faq-a.open { max-height: 300px; padding: 10px 13px; border-top: 1px solid var(--border); }
-  .faq-a code { background: var(--bg-sec); padding: 1px 5px; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 12px; color: var(--green-mid); }
-  .no-results { font-size: 13px; color: var(--text-muted); padding: 1rem 0; }
-
-  /* Mobile */
-  @media (max-width: 600px) {
-    .app { padding: 8px; }
-    .sidebar { width: 150px; }
-    .nav-label { font-size: 11px; }
-    .pane { padding: 14px; gap: 12px; }
-    .lesson-heading { font-size: 17px; }
-    .body { flex-direction: column; }
-    .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; flex-shrink: 0; }
-    .nav-item { border-bottom: none; border-right: 1px solid var(--border); flex-shrink: 0; min-width: 110px; }
-    .nav-item.active { border-left: none; border-bottom: 2.5px solid var(--green); }
-  }
+@media(max-width:600px){
+  .app{padding:8px}
+  .body{flex-direction:column}
+  .sidebar{width:100%;max-height:none;border-right:none;border-bottom:1px solid var(--bd);display:flex;overflow-x:auto}
+  .ni{border-bottom:none;border-right:1px solid var(--bd);flex-shrink:0;min-width:120px}
+  .ni.active{border-left:none;border-bottom:2.5px solid var(--g)}
+  .pane{padding:14px}
+  .lh{font-size:17px}
+  .two-col{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
 <div class="app">
-  <div class="card">
-    <div class="header">
-      <div style="display:flex;align-items:center">
-        <div class="logo">XL</div>
-        <div class="header-info">
-          <div class="header-title">Excel pour débutants</div>
-          <div class="header-sub" id="hsub"></div>
-        </div>
+<div class="card">
+  <div class="header">
+    <div style="display:flex;align-items:center">
+      <div class="logo">XL</div>
+      <div class="hinfo">
+        <div class="htitle">Excel pour débutants</div>
+        <div class="hsub" id="hsub"></div>
       </div>
-      <div class="dots" id="pdots"></div>
     </div>
-    <div class="body">
-      <div class="sidebar" id="sidebar"></div>
-      <div class="main">
-        <div class="tabs">
-          <button class="tab active" onclick="switchTab('lesson',this)">Leçon</button>
-          <button class="tab" onclick="switchTab('quiz',this)">Quiz</button>
-          <button class="tab" onclick="switchTab('faq',this)">Questions fréquentes</button>
-        </div>
-        <div class="pane" id="pane"></div>
+    <div class="dots" id="pdots"></div>
+  </div>
+  <div class="body">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('lesson',this)">Leçon</button>
+        <button class="tab" onclick="switchTab('quiz',this)">Quiz</button>
+        <button class="tab" onclick="switchTab('faq',this)">Questions fréquentes</button>
       </div>
+      <div class="pane" id="pane"></div>
     </div>
   </div>
+</div>
 </div>
 
 <script>
 const steps = [
   {
-    label: "C'est quoi Excel ?",
-    heading: "Excel, c'est quoi exactement ?",
-    intro: `Excel est un programme qui ressemble à un grand tableau avec des <b>cases</b>. Chaque case peut contenir du texte, des chiffres, ou des calculs automatiques.<br><br>C'est l'outil le plus utilisé en entreprise pour organiser des informations et faire des calculs sans se tromper.`,
-    visual: "intro",
-    tip: "Pense à Excel comme une calculatrice géante, mais avec de la mémoire : quand un chiffre change, tous les calculs se mettent à jour automatiquement.",
-    quiz: { q: "Dans Excel, comment appelle-t-on les petites cases du tableau ?", opts: ["Des pixels", "Des cellules", "Des cases de données", "Des boîtes"], c: 1, expl: "Chaque case s'appelle une cellule. On les identifie par une lettre (colonne) + un chiffre (ligne), comme A1 ou B3." }
+    label:"C'est quoi Excel ?",
+    heading:"Excel, c'est quoi exactement ?",
+    intro:`Excel est un programme qui ressemble à un grand tableau avec des <b>cases</b>. Chaque case peut contenir du texte, des chiffres, ou des calculs automatiques.<br><br>C'est l'outil le plus utilisé en entreprise pour organiser des listes, faire des calculs, et présenter des données clairement.`,
+    visual:"intro",
+    tip:"Pense à Excel comme une calculatrice géante avec de la mémoire. Quand un chiffre change, tous les calculs qui en dépendent se mettent à jour automatiquement.",
+    quiz:[
+      {q:"Dans Excel, comment s'appellent les petites cases du tableau ?",opts:["Des pixels","Des cellules","Des boîtes","Des cases"],c:1,hint:"C'est le mot technique pour désigner chaque intersection entre une ligne et une colonne.",expl:"Chaque case s'appelle une <b>cellule</b>. On les identifie par une adresse unique : lettre de la colonne + numéro de la ligne, comme <b>A1</b> ou <b>B3</b>.",why:"Les autres options sont incorrectes : un pixel est un point d'écran, et boîtes/cases sont des termes informels."},
+      {q:"À quoi sert principalement Excel ?",opts:["Créer des présentations","Envoyer des emails","Organiser des données et faire des calculs","Naviguer sur Internet"],c:2,hint:"Excel est avant tout un outil de traitement de l'information chiffrée.",expl:"Excel sert à <b>organiser des données et faire des calculs</b>. On l'utilise pour des tableaux de budget, des listes, des statistiques, des factures…",why:"Les présentations se font dans PowerPoint, les emails dans Outlook ou Gmail, et la navigation dans un navigateur web."}
+    ]
   },
   {
-    label: "Colonnes, lignes, cellules",
-    heading: "Comment s'appellent les cases ?",
-    intro: `Excel est organisé comme une grille :<br><br>• Les <b>colonnes</b> portent des lettres : A, B, C…<br>• Les <b>lignes</b> portent des chiffres : 1, 2, 3…<br>• Une <b>cellule</b> = l'intersection des deux. Son nom = lettre + chiffre.<br><br>La cellule <b>C2</b>, c'est la colonne C, ligne 2.`,
-    visual: "cells",
-    tip: "Quand tu cliques sur une cellule, son adresse s'affiche en haut à gauche dans la barre de nom.",
-    quiz: { q: "La cellule de la colonne C, ligne 2 s'appelle :", opts: ["2C", "CB", "C2", "32"], c: 2, expl: "On écrit toujours la lettre de la colonne en premier, puis le numéro de la ligne." }
+    label:"Colonnes, lignes, cellules",
+    heading:"Comment s'appellent les cases ?",
+    intro:`Excel est organisé comme une grille :<br><br>• Les <b>colonnes</b> portent des lettres : A, B, C, D…<br>• Les <b>lignes</b> portent des chiffres : 1, 2, 3, 4…<br>• Une <b>cellule</b> = l'intersection d'une colonne et d'une ligne<br><br>Son adresse = lettre + chiffre. La cellule <b>C2</b> = colonne C, ligne 2.`,
+    visual:"cells",
+    tip:"Quand tu cliques sur une cellule, son adresse s'affiche dans la barre de nom, tout en haut à gauche de l'écran.",
+    quiz:[
+      {q:"Comment s'appelle la cellule à la colonne B, ligne 4 ?",opts:["4B","B4","BD","B-4"],c:1,hint:"On écrit toujours la lettre de la colonne en premier, puis le numéro de la ligne.",expl:"La réponse est <b>B4</b> — lettre de la colonne (B) + numéro de la ligne (4). L'ordre lettre-chiffre est toujours respecté dans Excel.",why:"4B inverserait l'ordre. BD et B-4 ne sont pas des formats valides dans Excel."},
+      {q:"Une colonne est identifiée par :",opts:["Un chiffre","Une lettre","Un symbole","Une couleur"],c:1,hint:"Regarde les en-têtes en haut du tableau Excel.",expl:"Les <b>colonnes sont identifiées par des lettres</b> (A, B, C…) et les <b>lignes par des chiffres</b> (1, 2, 3…). C'est toujours comme ça dans Excel.",why:"Les chiffres identifient les lignes, pas les colonnes."},
+      {q:"La barre de nom affiche :",opts:["La valeur calculée","Le nom du fichier","L'adresse de la cellule sélectionnée","La date du jour"],c:2,hint:"C'est la petite zone tout en haut à gauche quand tu cliques sur une cellule.",expl:"La <b>barre de nom</b> affiche l'adresse de la cellule sélectionnée (ex: A1, C3…). Très utile pour savoir où tu te trouves dans un grand tableau.",why:"La valeur calculée s'affiche dans la cellule elle-même et dans la barre de formule."}
+    ]
   },
   {
-    label: "Saisir des données",
-    heading: "Comment entrer des données ?",
-    intro: `Pour écrire dans une cellule :<br><br>1. <b>Clique</b> sur la cellule<br>2. <b>Tape</b> ton texte ou ton chiffre<br>3. Appuie sur <b>Entrée</b> pour valider<br><br>Tu peux entrer du texte, des nombres, des dates.`,
-    visual: "typing",
-    tip: "Tab avance vers la droite. Entrée descend d'une ligne. Les flèches te déplacent librement.",
-    tryIt: true,
-    quiz: { q: "Après avoir tapé une donnée, que fais-tu pour valider ?", opts: ["Clic droit", "Appuyer sur Entrée", "Fermer Excel", "Double-cliquer ailleurs"], c: 1, expl: "Entrée valide et descend à la cellule suivante. Tab fait la même chose mais vers la droite." }
+    label:"Saisir des données",
+    heading:"Comment entrer des données ?",
+    intro:`Pour écrire dans une cellule, c'est simple :<br><br>1. <b>Clique</b> sur la cellule<br>2. <b>Tape</b> ton texte ou ton chiffre<br>3. Appuie sur <b>Entrée</b> pour valider et descendre, ou <b>Tab</b> pour aller à droite<br><br>Tu peux entrer du texte, des nombres, et même des dates.`,
+    visual:"typing",
+    tip:"Entrée = descendre d'une ligne. Tab = avancer vers la droite. Les touches fléchées te déplacent dans toutes les directions.",
+    tryIt:true,
+    quiz:[
+      {q:"Pour valider une saisie et passer à la cellule du dessous, tu appuies sur :",opts:["Espace","Entrée","Ctrl+S","Echap"],c:1,hint:"C'est la touche de validation la plus courante au clavier.",expl:"<b>Entrée</b> valide ce que tu as tapé et déplace le curseur vers la cellule du dessous. C'est le raccourci le plus utilisé pour saisir des données rapidement.",why:"Espace ajoute un espace dans la cellule. Ctrl+S sauvegarde. Echap annule la saisie en cours."},
+      {q:"Pour avancer vers la cellule de droite après avoir tapé, tu utilises :",opts:["Entrée","Flèche haut","Tab","Ctrl+D"],c:2,hint:"C'est la touche qui sert aussi à créer des tabulations dans un texte.",expl:"<b>Tab</b> valide et avance vers la droite. C'est pratique quand tu remplis plusieurs colonnes sur la même ligne, par exemple : prénom Tab nom Tab âge.",why:"Entrée descend, pas à droite. Flèche haut monte. Ctrl+D copie vers le bas."}
+    ]
   },
   {
-    label: "Première formule",
-    heading: "Faire un calcul simple",
-    intro: `Une formule commence <b>toujours par le signe =</b><br><br>Ce signe dit à Excel : calcule quelque chose pour moi.<br><br>Pour additionner les cellules A1 et A2, tu tapes :`,
-    visual: "formula",
-    tip: "Excel recalcule en temps réel. Si tu changes A1, le résultat se met à jour instantanément.",
-    quiz: { q: "Par quel signe doit toujours commencer une formule ?", opts: ["+", "#", "=", "@"], c: 2, expl: "Le = dit à Excel que ce qui suit est un calcul, pas du texte. Sans =, Excel affiche le texte tel quel." }
+    label:"Première formule",
+    heading:"Faire un calcul simple",
+    intro:`Une formule Excel commence <b>toujours par le signe =</b><br><br>Ce signe dit à Excel : ce qui suit est un calcul, pas du texte.<br><br>Tu peux utiliser les opérateurs classiques :<br><br>• <b>+</b> addition &nbsp; • <b>-</b> soustraction<br>• <b>*</b> multiplication &nbsp; • <b>/</b> division`,
+    visual:"formula",
+    tip:"Excel recalcule en temps réel. Si tu changes la valeur de A1, tous les résultats qui dépendent de A1 se mettent à jour immédiatement.",
+    quiz:[
+      {q:"Par quel signe doit toujours commencer une formule Excel ?",opts:["+","#","=","@"],c:2,hint:"C'est le signe qu'on utilise aussi pour dire 'est égal à' en mathématiques.",expl:"Le <b>signe =</b> est obligatoire pour démarrer une formule. Sans lui, Excel considère que tu tapes du texte et ne fait aucun calcul.",why:"+ seul ne suffit pas — Excel ne saurait pas que c'est une formule. # et @ ont d'autres usages dans Excel."},
+      {q:"Comment écrire la formule pour multiplier A1 par B1 ?",opts:["=A1xB1","=A1*B1","=A1×B1","MULTIPLIER(A1,B1)"],c:1,hint:"Le signe de multiplication au clavier n'est pas le ×, c'est une autre touche.",expl:"Pour multiplier dans Excel on utilise <b>*</b> (étoile). La formule correcte est <b>=A1*B1</b>. Le × du clavier mathématique n'est pas reconnu.",why:"x et × ne sont pas des opérateurs valides dans Excel. MULTIPLIER n'est pas une fonction Excel standard."},
+      {q:"Qu'est-ce qu'Excel affiche si tu tapes A1+A2 sans le = au début ?",opts:["Le résultat du calcul","Une erreur","Le texte A1+A2","0"],c:2,hint:"Sans le =, Excel ne sait pas que tu veux faire un calcul.",expl:"Sans le <b>=</b>, Excel affiche le texte tel quel : <b>A1+A2</b>. Il ne fait aucun calcul. C'est l'erreur la plus fréquente chez les débutants.",why:"Excel ne calcule que les cellules qui commencent par =. Tout le reste est traité comme du texte simple."}
+    ]
   },
   {
-    label: "La fonction SOMME",
-    heading: "Additionner une liste entière",
-    intro: `Plutôt qu'écrire =A1+A2+A3… à la main, la fonction <b>SOMME</b> le fait d'un coup.<br><br>Le <b>:</b> entre deux cellules signifie "de… à…". Donc A1:A5 veut dire toutes les cellules de A1 à A5.`,
-    visual: "somme",
-    tip: "Raccourci utile : sélectionne tes chiffres puis clique sur le bouton Σ dans le ruban. La formule SOMME se crée automatiquement.",
-    quiz: { q: "Quelle formule additionne les cellules de A1 à A6 ?", opts: ["=TOTAL(A1:A6)", "=SOMME(A1;A6)", "=SOMME(A1:A6)", "=A1+A2+A3+A4+A5+A6"], c: 2, expl: "Le : signifie de...à... — =SOMME(A1:A6) additionne les 6 cellules d'un coup." }
+    label:"La fonction SOMME",
+    heading:"Additionner une liste entière",
+    intro:`Plutôt qu'écrire =A1+A2+A3… à la main, la fonction <b>SOMME</b> additionne une plage de cellules d'un coup.<br><br>Une <b>plage</b>, c'est un groupe de cellules. On l'écrit avec le signe <b>:</b> qui signifie "de… à…"`,
+    visual:"somme",
+    tip:'Raccourci magique : sélectionne tes chiffres, puis clique sur le bouton <b>Σ</b> dans l\'onglet Accueil. La formule SOMME se crée toute seule !',
+    quiz:[
+      {q:"Que signifie le signe : dans =SOMME(A1:A5) ?",opts:["Additionner A1 et A5 seulement","De A1 à A5 (toutes les cellules)","Diviser A1 par A5","Séparer deux arguments"],c:1,hint:"Ce signe définit une plage continue de cellules.",expl:"Le <b>:</b> signifie 'de… à…'. =SOMME(A1:A5) additionne toutes les cellules de A1 jusqu'à A5, soit A1 + A2 + A3 + A4 + A5 en une seule formule.",why:"=SOMME(A1;A5) avec un point-virgule additionnerait seulement ces deux cellules, pas celles du milieu."},
+      {q:"Quelle formule additionne les cellules B2, B3, B4, B5 et B6 ?",opts:["=SOMME(B2+B6)","=TOTAL(B2:B6)","=SOMME(B2:B6)","=B2:B6"],c:2,hint:"La fonction s'appelle SOMME et utilise les deux points pour définir la plage.",expl:"<b>=SOMME(B2:B6)</b> est la bonne formule. Elle additionne toutes les cellules de B2 à B6 inclus.",why:"TOTAL n'existe pas dans Excel. =SOMME(B2+B6) additionnerait seulement B2 et B6. =B2:B6 sans SOMME ne fonctionnerait pas."},
+      {q:"Tu as des ventes de janvier à décembre en A1:A12. Comment faire la somme annuelle ?",opts:["=SOMME(A1,A12)","=SOMME(A1:A12)","=A1+A2+A3+A4+A5+A6+A7+A8+A9+A10+A11+A12","Les deux réponses B et C sont correctes"],c:3,hint:"Il peut y avoir plusieurs façons d'arriver au même résultat.",expl:"Les deux formules B et C donnent le même résultat, mais <b>=SOMME(A1:A12)</b> est bien meilleure : plus courte, plus lisible, et évite les erreurs si tu oublies une ligne.",why:"Même si écrire chaque cellule fonctionne, c'est laborieux et risqué pour les grandes listes."}
+    ]
   },
   {
-    label: "Mise en forme",
-    heading: "Rendre le tableau lisible",
-    intro: `Un tableau bien mis en forme est bien plus facile à lire. Dans l'onglet <b>Accueil</b> du ruban, tu peux :<br><br>• Mettre du texte en <b>gras</b> (Ctrl+G)<br>• Changer la <b>couleur de fond</b><br>• <b>Centrer</b> le contenu<br>• Ajouter des <b>bordures</b>`,
-    visual: "format",
-    tip: "Sélectionne toujours les cellules en premier, puis applique la mise en forme.",
-    quiz: { q: "Quel raccourci clavier met le texte en gras ?", opts: ["Ctrl+B ou Ctrl+G", "Alt+G", "F1", "Shift+G"], c: 0, expl: "Ctrl+G en français, Ctrl+B en anglais — les deux fonctionnent selon la version d'Excel." }
+    label:"Mise en forme",
+    heading:"Rendre le tableau lisible",
+    intro:`Un tableau bien mis en forme est plus facile à lire et plus professionnel. Dans l'onglet <b>Accueil</b> du ruban, tu as tous les outils :<br><br>• <b>Gras</b> : Ctrl+G (ou Ctrl+B)<br>• <b>Italique</b> : Ctrl+I<br>• <b>Couleur de fond</b> : le pot de peinture<br>• <b>Centrer</b> : Ctrl+E<br>• <b>Bordures</b> : l'icône carré avec des lignes`,
+    visual:"format",
+    tip:"Méthode : sélectionne d'abord tes cellules, PUIS applique la mise en forme. Tu peux sélectionner toute une ligne en cliquant sur son numéro, toute une colonne en cliquant sur sa lettre.",
+    quiz:[
+      {q:"Quel raccourci clavier met le texte en gras ?",opts:["Ctrl+B ou Ctrl+G","Alt+G","Shift+G","F1"],c:0,hint:"C'est le même raccourci que dans Word ou dans un email.",expl:"<b>Ctrl+G</b> (version française) ou <b>Ctrl+B</b> (version anglaise, B pour Bold) mettent le texte en gras. Les deux fonctionnent selon la version d'Excel installée.",why:"Alt+G, Shift+G et F1 ne font pas de mise en gras dans Excel."},
+      {q:"Comment sélectionner toute une colonne rapidement ?",opts:["Ctrl+A","Cliquer sur la lettre de la colonne en haut","Sélectionner manuellement toutes les cellules","Clic droit puis Sélectionner tout"],c:1,hint:"Il y a des en-têtes cliquables tout en haut du tableau.",expl:"En <b>cliquant sur la lettre de la colonne</b> (A, B, C…) en haut du tableau, toute la colonne se sélectionne instantanément. Même principe pour les lignes avec leur numéro.",why:"Ctrl+A sélectionne tout le tableau. Sélectionner manuellement est trop long."}
+    ]
+  },
+  {
+    label:"La fonction SI",
+    heading:"Afficher un résultat selon une condition",
+    intro:`La fonction <b>SI</b> permet d'afficher un résultat différent selon qu'une condition est vraie ou fausse.<br><br>Sa structure :<br><br><div class="formula-block">=SI( condition ; valeur_si_vrai ; valeur_si_faux )</div><br>Exemple : si la note est supérieure ou égale à 10, afficher "Admis", sinon afficher "Recalé" :`,
+    visual:"si",
+    tip:'Les conditions utilisent des symboles de comparaison : <b>></b> (supérieur), <b><</b> (inférieur), <b>=</b> (égal), <b>>=</b> (supérieur ou égal), <b><=</b> (inférieur ou égal), <b><></b> (différent).',
+    quiz:[
+      {q:"Combien d'arguments (parties séparées par ;) a la fonction SI ?",opts:["1","2","3","4"],c:2,hint:"Pense à sa structure : une condition, et deux résultats possibles.",expl:"La fonction SI a <b>3 arguments</b> : la condition, ce qu'on affiche si c'est vrai, ce qu'on affiche si c'est faux. Exemple : =SI(A1>10 ; \"Oui\" ; \"Non\")",why:"Moins de 3 arguments rendrait la fonction incomplète — il faut obligatoirement prévoir les deux cas."},
+      {q:"Que renvoie =SI(5>3 ; \"Grand\" ; \"Petit\") ?",opts:["Petit","5>3","Grand","Erreur"],c:2,hint:"Est-ce que 5 est bien supérieur à 3 ?",expl:"5 est bien supérieur à 3, donc la condition est <b>vraie</b>. Excel affiche le deuxième argument : <b>Grand</b>.",why:"Si la condition avait été fausse (ex: 2>3), Excel aurait affiché Petit."},
+      {q:"Dans =SI(B2>=10 ; \"Admis\" ; \"Recalé\"), que signifie >= ?",opts:["Strictement supérieur à","Supérieur ou égal à","Différent de","Inférieur ou égal à"],c:1,hint:"Le signe = après le > ajoute le cas d'égalité.",expl:"<b>>=</b> signifie 'supérieur ou égal à'. Donc si B2 vaut exactement 10, la condition est vraie et Excel affiche 'Admis'. Avec > seul, 10 serait recalé.",why:">= inclut la valeur elle-même. > seul exclut la valeur (strictement supérieur)."}
+    ]
+  },
+  {
+    label:"MOYENNE, MIN, MAX",
+    heading:"Les fonctions de calcul essentielles",
+    intro:`Trois fonctions très utiles pour analyser des données :<br><br>• <b>MOYENNE</b> : calcule la moyenne d'une plage<br>• <b>MIN</b> : trouve la valeur la plus petite<br>• <b>MAX</b> : trouve la valeur la plus grande<br><br>Elles s'utilisent exactement comme SOMME :`,
+    visual:"moyenne",
+    tip:"Tu peux combiner ces fonctions. Par exemple pour voir l'écart entre le min et le max : <span style='font-family:monospace;font-size:13px;color:var(--gm)'>=MAX(A1:A10)-MIN(A1:A10)</span>",
+    quiz:[
+      {q:"Quelle formule calcule la moyenne des cellules C1 à C8 ?",opts:["=SOMME(C1:C8)/8","=MOYENNE(C1:C8)","Les deux sont correctes","=MOYENNE(C1:C8)"],c:2,hint:"Il y a parfois plusieurs façons valides d'arriver au même résultat.",expl:"Les deux formules A et B donnent le même résultat. <b>=MOYENNE(C1:C8)</b> est plus simple et recommandée car elle s'adapte automatiquement si les valeurs changent.",why:"MOYENNE (avec un E à la fin) est une faute de frappe — la fonction s'appelle MOYENNE."},
+      {q:"Tu as les températures de la semaine en B1:B7. Comment trouver la journée la plus froide ?",opts:["=SOMME(B1:B7)","=MOYENNE(B1:B7)","=MIN(B1:B7)","=MAX(B1:B7)"],c:2,hint:"La plus froide = la valeur la plus basse.",expl:"<b>=MIN(B1:B7)</b> renvoie la valeur la plus petite de la plage, donc la température la plus basse — la journée la plus froide.",why:"SOMME additionne tout. MOYENNE fait la moyenne. MAX trouverait la journée la plus chaude."}
+    ]
+  },
+  {
+    label:"Trier et filtrer",
+    heading:"Organiser et retrouver ses données",
+    intro:`Deux outils essentiels dans l'onglet <b>Données</b> :<br><br><b>Trier</b> : réorganise toutes les lignes selon une colonne choisie (de A à Z, du plus petit au plus grand…)<br><br><b>Filtrer</b> : affiche seulement les lignes qui correspondent à un critère, cache les autres`,
+    visual:"filtrer",
+    tip:"Pour filtrer, clique sur une cellule de ton tableau puis Données → Filtrer. Des petites flèches apparaissent dans les en-têtes. Clique sur une flèche pour choisir ce que tu veux afficher.",
+    quiz:[
+      {q:"Tu veux afficher uniquement les clients de Paris dans ta liste. Tu utilises :",opts:["Le tri","Le filtre","SOMME","La mise en forme"],c:1,hint:"Tu veux cacher les lignes qui ne correspondent pas à ton critère.",expl:"Le <b>filtre</b> permet d'afficher uniquement les lignes qui répondent à un critère (ici : Ville = Paris). Les autres lignes sont masquées mais pas supprimées.",why:"Le tri réorganise les lignes mais les affiche toutes. Il ne cache rien."},
+      {q:"Après avoir trié une liste de prénoms de A à Z, que se passe-t-il avec les autres colonnes ?",opts:["Elles restent à leur place originale","Elles se réorganisent en suivant les prénoms","Elles sont supprimées","Elles deviennent vides"],c:1,hint:"Excel déplace les lignes entières, pas seulement la colonne triée.",expl:"Excel déplace les <b>lignes entières</b>. Si Marie est à la ligne 3 avec son âge et sa ville, quand tu tries, tout son enregistrement se déplace ensemble.",why:"Si seule la colonne triée se déplaçait, les données seraient mélangées et incorrectes."}
+    ]
+  },
+  {
+    label:"Créer un graphique",
+    heading:"Visualiser des données en graphique",
+    intro:`Un graphique rend les données bien plus lisibles. Pour en créer un :<br><br>1. <b>Sélectionne</b> tes données (avec les en-têtes)<br>2. Onglet <b>Insertion</b> → <b>Graphiques recommandés</b><br>3. Choisis le type → <b>OK</b><br><br>Les types principaux :`,
+    visual:"graphique",
+    tip:'Après avoir créé le graphique, clique dessus et utilise le bouton <b>+</b> qui apparaît à droite pour ajouter un titre, des étiquettes de données, ou une légende.',
+    quiz:[
+      {q:"Quel type de graphique est le mieux adapté pour montrer l'évolution des ventes sur 12 mois ?",opts:["Secteurs (camembert)","Histogramme","Courbe","Nuage de points"],c:2,hint:"On veut voir une tendance dans le temps.",expl:"La <b>courbe</b> est idéale pour représenter une évolution dans le temps. Elle montre clairement les tendances, les hausses et les baisses.",why:"Le camembert montre des proportions. L'histogramme compare des catégories. Le nuage de points montre des corrélations."},
+      {q:"Tu veux montrer la part de chaque produit dans le chiffre d'affaires total. Quel graphique ?",opts:["Courbe","Secteurs (camembert)","Histogramme","Barres"],c:1,hint:"On veut voir des proportions d'un tout.",expl:"Le graphique en <b>secteurs (camembert)</b> est fait pour montrer la répartition d'un total en parts. Chaque tranche représente un pourcentage du tout.",why:"La courbe est pour les évolutions. L'histogramme et les barres comparent des valeurs absolues."}
+    ]
+  },
+  {
+    label:"Références absolues",
+    heading:"Bloquer une cellule dans une formule",
+    intro:`Quand tu copies une formule vers le bas, Excel <b>décale automatiquement</b> les références. C'est utile la plupart du temps, mais parfois tu veux <b>bloquer</b> une cellule pour qu'elle ne change pas.<br><br>On utilise le symbole <b>$</b> pour ça :<br><br>• <b>$A$1</b> = colonne ET ligne bloquées (référence absolue)<br>• <b>A$1</b> = seulement la ligne bloquée<br>• <b>$A1</b> = seulement la colonne bloquée`,
+    visual:"absolu",
+    tip:"Raccourci : place ton curseur sur une référence dans la formule et appuie sur <b>F4</b> pour faire défiler les modes de blocage ($A$1 → A$1 → $A1 → A1).",
+    quiz:[
+      {q:"Dans la formule =A2*$B$1, que se passe-t-il quand tu la copies vers le bas ?",opts:["A2 et B1 restent fixes","A2 change (A3, A4…) mais B1 reste fixe","A2 et B1 changent tous les deux","La formule génère une erreur"],c:1,hint:"Le $ bloque. Pas de $ = bouge librement.",expl:"<b>A2</b> n'a pas de $ donc elle se déplace : A3, A4, A5… quand tu copies vers le bas. <b>$B$1</b> a le $ sur les deux, donc elle reste toujours fixée sur B1.",why:"C'est exactement l'intérêt des références absolues : fixer un taux, un prix, une constante qui sert dans plusieurs calculs."},
+      {q:"Tu veux calculer le prix TTC de 10 articles. Le taux de TVA est en B1. Quelle formule pour C2 (à recopier vers le bas) ?",opts:["=A2*B1","=A2*$B$1","=$A$2*B1","=A2*B$1"],c:1,hint:"Le taux de TVA ne doit pas changer quand tu copies la formule vers le bas.",expl:"<b>=A2*$B$1</b> : A2 change à chaque ligne (A3, A4…) pour prendre le bon article, mais $B$1 reste fixé sur la cellule du taux de TVA.",why:"Sans $, B1 deviendrait B2, B3… et pointerait sur des cellules vides ou incorrectes."}
+    ]
+  },
+  {
+    label:"NB.SI et SOMME.SI",
+    heading:"Compter et additionner selon un critère",
+    intro:`Ces deux fonctions font la même chose que NB et SOMME, mais <b>seulement pour les cellules qui correspondent à une condition</b>.<br><br><b>NB.SI</b> : compte les cellules qui respectent un critère<br><div class="formula-block">=NB.SI( plage ; critère )</div><br><b>SOMME.SI</b> : additionne les cellules correspondantes<br><div class="formula-block">=SOMME.SI( plage_condition ; critère ; plage_somme )</div>`,
+    visual:"nbsi",
+    tip:'Les critères peuvent être des textes entre guillemets ("Paris"), des nombres (>100), ou des références à des cellules (A1).',
+    quiz:[
+      {q:"Tu veux compter combien de fois \"Lyon\" apparaît dans la colonne A (A1:A20). Quelle formule ?",opts:['=NB(A1:A20,"Lyon")',"=NB.SI(A1:A20,\"Lyon\")","=COMPTER(A1:A20,\"Lyon\")","=SI(A1:A20=\"Lyon\")"],c:1,hint:"La fonction qui compte selon un critère s'appelle NB.SI.",expl:"<b>=NB.SI(A1:A20,\"Lyon\")</b> parcourt la plage A1:A20 et compte toutes les cellules contenant exactement \"Lyon\".",why:"NB sans le SI ne prend qu'un argument (une plage) et compte uniquement les nombres. COMPTER n'existe pas dans Excel."},
+      {q:"=SOMME.SI(A1:A10,\">50\",B1:B10) fait quoi ?",opts:["Additionne toutes les cellules de B1:B10","Additionne les cellules de B1:B10 où A est supérieur à 50","Compte les cellules de A1:A10 supérieures à 50","Affiche les valeurs supérieures à 50"],c:1,hint:"SOMME.SI prend 3 arguments : la colonne de condition, le critère, et la colonne à additionner.",expl:"Cette formule additionne les valeurs de <b>B1:B10</b>, mais seulement pour les lignes où la valeur correspondante en <b>A est > 50</b>.",why:"Pour compter, on utiliserait NB.SI. SOMME.SI additionne toujours la troisième plage selon la condition sur la première."}
+    ]
+  },
+  {
+    label:"Mise en forme conditionnelle",
+    heading:"Colorer automatiquement selon les valeurs",
+    intro:`La <b>mise en forme conditionnelle</b> colore les cellules automatiquement selon leur valeur — sans que tu aies à faire quoi que ce soit manuellement.<br><br>Exemple : colorer en rouge les ventes inférieures à 100, en vert les ventes supérieures à 500.<br><br>Comment faire : sélectionne tes cellules → onglet <b>Accueil</b> → <b>Mise en forme conditionnelle</b> → <b>Règles de mise en surbrillance</b>`,
+    visual:"mfc",
+    tip:"La mise en forme conditionnelle se met à jour en temps réel. Si une valeur change et dépasse le seuil, la couleur change automatiquement.",
+    quiz:[
+      {q:"La mise en forme conditionnelle permet de :",opts:["Trier les données automatiquement","Colorer les cellules selon leur valeur","Corriger les fautes de frappe","Créer des graphiques"],c:1,hint:"C'est un outil visuel qui réagit aux données.",expl:"La <b>mise en forme conditionnelle</b> applique automatiquement une couleur, une police ou un style selon la valeur d'une cellule. C'est très utile pour repérer visuellement les anomalies.",why:"Le tri se fait via Données. Les graphiques via Insertion. La correction orthographique est dans Révision."},
+      {q:"Tu appliques une règle : cellules > 1000 en vert. Une cellule passe de 800 à 1200. Que se passe-t-il ?",opts:["Rien, il faut réappliquer la règle manuellement","La cellule devient automatiquement verte","La cellule devient rouge","Excel demande une confirmation"],c:1,hint:"La mise en forme conditionnelle est dynamique.",expl:"La mise en forme conditionnelle est <b>dynamique</b> : dès que la valeur change et dépasse 1000, la cellule devient verte automatiquement, sans aucune action de ta part.",why:"C'est tout l'intérêt de cet outil — il réagit en temps réel aux changements de données."}
+    ]
+  },
+  {
+    label:"RECHERCHEV",
+    heading:"Chercher une valeur dans un tableau",
+    intro:`<b>RECHERCHEV</b> cherche une valeur dans la première colonne d'un tableau, puis renvoie une valeur de la même ligne dans une autre colonne.<br><br><div class="formula-block">=RECHERCHEV( valeur_cherchée ; tableau ; numéro_colonne ; 0 )</div><br>Exemple : chercher le prix d'un produit par son code, ou trouver l'adresse d'un client par son nom.`,
+    visual:"recherchev",
+    tip:"Le dernier argument 0 (ou FAUX) signifie recherche exacte — toujours le mettre pour éviter des résultats incorrects.",
+    quiz:[
+      {q:"Dans =RECHERCHEV(A2 ; B:D ; 3 ; 0), que signifie le chiffre 3 ?",opts:["Chercher dans la ligne 3","Renvoyer la valeur de la 3e colonne du tableau","Renvoyer 3 résultats","Tolérance de 3"],c:1,hint:"Ce chiffre indique quelle colonne du tableau on veut récupérer.",expl:"Le <b>3</b> indique le numéro de colonne à renvoyer dans le tableau B:D. La colonne B = 1, C = 2, D = 3. Excel cherche A2 dans la colonne B et renvoie la valeur correspondante en colonne D.",why:"Ce n'est pas un numéro de ligne, pas un nombre de résultats, et pas une tolérance."},
+      {q:"À quoi sert le 0 (ou FAUX) à la fin de RECHERCHEV ?",opts:["Renvoyer 0 si rien n'est trouvé","Faire une recherche exacte","Ignorer les erreurs","Trier les résultats"],c:1,hint:"Sans ce 0, Excel pourrait renvoyer une valeur approximative.",expl:"Le <b>0</b> force une <b>recherche exacte</b> : Excel cherche la valeur exactement telle quelle. Sans ce 0, Excel peut renvoyer une valeur approchée incorrecte si les données ne sont pas triées.",why:"Pour ignorer les erreurs, on utilise SIERREUR(). RECHERCHEV ne trie pas les résultats."},
+      {q:"RECHERCHEV ne trouve pas la valeur cherchée. Que renvoie-t-il ?",opts:["0","Vide","#N/A","FAUX"],c:2,hint:"C'est l'une des erreurs les plus courantes dans Excel.",expl:"<b>#N/A</b> signifie 'Non Available' (non disponible). Excel l'affiche quand il ne trouve pas la valeur. Tu peux le masquer avec : =SIERREUR(RECHERCHEV(…) ; \"Non trouvé\")",why:"Excel n'affiche pas 0 ni vide quand une recherche échoue — il affiche une erreur explicite."}
+    ]
   }
 ];
 
 const faqData = [
-  { cat: "Bases", items: [
-    { q: "Comment sauvegarder mon fichier ?", a: "Appuie sur <code>Ctrl+S</code>. La première fois, Excel te demande où enregistrer et quel nom donner. Ensuite <code>Ctrl+S</code> sauvegarde directement sans demander." },
-    { q: "Comment annuler une erreur ?", a: "Appuie sur <code>Ctrl+Z</code> pour annuler la dernière action. Tu peux appuyer plusieurs fois pour revenir en arrière. <code>Ctrl+Y</code> refait ce que tu as annulé." },
-    { q: "Comment sélectionner plusieurs cellules ?", a: "Clique sur la première cellule, maintiens <b>Shift</b> enfoncé, puis clique sur la dernière. Pour des cellules non-adjacentes, utilise <b>Ctrl</b> à la place de Shift." },
-    { q: "Comment sélectionner toute une colonne ou ligne ?", a: "Clique sur la lettre de la colonne (ex: A) pour sélectionner toute la colonne. Clique sur le numéro de la ligne (ex: 1) pour sélectionner toute la ligne." },
-    { q: "Comment agrandir ou rétrécir une colonne ?", a: "Place ta souris sur le bord droit de l'en-tête de colonne (entre A et B par exemple). Le curseur change. Double-clique pour ajuster automatiquement, ou clique-glisse pour ajuster manuellement." }
+  {cat:"Bases",items:[
+    {q:"Comment sauvegarder mon fichier ?",a:"Appuie sur <code>Ctrl+S</code>. La première fois, Excel te demande où enregistrer et quel nom donner. Ensuite <code>Ctrl+S</code> sauvegarde directement. Pense à sauvegarder régulièrement !"},
+    {q:"Comment annuler une erreur ?",a:"Appuie sur <code>Ctrl+Z</code> pour annuler la dernière action. Tu peux appuyer plusieurs fois pour revenir en arrière. <code>Ctrl+Y</code> refait ce que tu as annulé."},
+    {q:"Comment sélectionner plusieurs cellules d'un coup ?",a:"Clique sur la première cellule, maintiens <b>Shift</b> enfoncé, puis clique sur la dernière. Pour des cellules non-adjacentes, utilise <b>Ctrl</b> à la place de Shift."},
+    {q:"Comment agrandir une colonne trop étroite ?",a:"Double-clique sur le bord droit de l'en-tête de colonne (entre A et B par exemple). Excel ajuste automatiquement la largeur au contenu le plus large."},
+    {q:"Comment créer un nouveau fichier Excel ?",a:"Appuie sur <code>Ctrl+N</code> pour créer un nouveau classeur, ou clique sur Fichier → Nouveau."}
   ]},
-  { cat: "Saisie et navigation", items: [
-    { q: "Comment aller à la ligne dans une cellule ?", a: "Appuie sur <code>Alt+Entrée</code> pour aller à la ligne à l'intérieur d'une même cellule. Si tu appuies juste sur Entrée, tu passes à la cellule du dessous." },
-    { q: "Comment supprimer le contenu d'une cellule ?", a: "Sélectionne la cellule et appuie sur la touche <b>Suppr</b> (ou Delete). Cela efface le contenu mais garde la cellule et sa mise en forme." },
-    { q: "Comment modifier une cellule déjà remplie ?", a: "Double-clique sur la cellule pour la modifier directement. Ou clique une fois et modifie dans la barre de formule en haut." },
-    { q: "Comment copier-coller des cellules ?", a: "Sélectionne les cellules, <code>Ctrl+C</code> pour copier, clique où tu veux coller, puis <code>Ctrl+V</code>. Une bordure clignotante indique ce qui est copié." },
-    { q: "Comment insérer une ligne ou une colonne ?", a: "Fais un <b>clic droit</b> sur le numéro d'une ligne ou la lettre d'une colonne, puis choisis <b>Insérer</b>. La nouvelle ligne ou colonne s'insère juste avant." },
-    { q: "Comment supprimer une ligne ou une colonne ?", a: "Fais un <b>clic droit</b> sur le numéro de la ligne ou la lettre de la colonne, puis choisis <b>Supprimer</b>. Attention : cela supprime toute la ligne, pas juste son contenu." }
+  {cat:"Saisie et navigation",items:[
+    {q:"Comment aller à la ligne dans une cellule sans valider ?",a:"Appuie sur <code>Alt+Entrée</code> pour aller à la ligne à l'intérieur d'une même cellule. La touche Entrée seule valide et descend à la cellule suivante."},
+    {q:"Comment supprimer le contenu d'une cellule ?",a:"Sélectionne la cellule et appuie sur la touche <b>Suppr</b> (ou Delete). Cela efface le contenu mais garde la cellule et sa mise en forme."},
+    {q:"Comment modifier une cellule déjà remplie ?",a:"Double-clique sur la cellule pour la modifier directement dedans. Ou clique une fois et modifie le contenu dans la barre de formule en haut."},
+    {q:"Comment copier-coller des cellules ?",a:"Sélectionne les cellules → <code>Ctrl+C</code> pour copier → clique où tu veux coller → <code>Ctrl+V</code>. Une bordure verte clignotante indique ce qui est copié."},
+    {q:"Comment insérer une ligne ou une colonne ?",a:"Fais un <b>clic droit</b> sur le numéro d'une ligne ou la lettre d'une colonne, puis choisis <b>Insérer</b>. La nouvelle ligne ou colonne s'insère juste avant."},
+    {q:"Comment supprimer une ligne ou une colonne ?",a:"Fais un <b>clic droit</b> sur le numéro de la ligne ou la lettre de la colonne → <b>Supprimer</b>. Attention : cela supprime toute la ligne, pas juste son contenu."}
   ]},
-  { cat: "Formules et calculs", items: [
-    { q: "Pourquoi ma formule affiche du texte au lieu du résultat ?", a: "Tu as probablement oublié le <code>=</code> au début. Vérifie que ta formule commence bien par = . Exemple : <code>=A1+A2</code> et non <code>A1+A2</code>." },
-    { q: "Comment calculer une moyenne ?", a: "Utilise la fonction <code>=MOYENNE(A1:A10)</code> en remplaçant A1:A10 par ta plage de cellules. Excel additionne et divise automatiquement." },
-    { q: "Comment compter des cellules remplies ?", a: "<code>=NBVAL(A1:A10)</code> compte les cellules non-vides. <code>=NB(A1:A10)</code> compte uniquement les cellules contenant des chiffres." },
-    { q: "Comment calculer un pourcentage ?", a: "Pour calculer 20% de 500 : tape <code>=500*20%</code>. Pour calculer la part de A1 par rapport à B1 : <code>=A1/B1</code> puis formate la cellule en pourcentage avec le bouton % du ruban." },
-    { q: "Comment trouver le max ou le min d'une liste ?", a: "<code>=MAX(A1:A10)</code> renvoie la valeur la plus grande. <code>=MIN(A1:A10)</code> renvoie la plus petite." }
+  {cat:"Formules et calculs",items:[
+    {q:"Pourquoi ma formule affiche du texte au lieu du résultat ?",a:"Tu as oublié le <code>=</code> au début. Sans ce signe, Excel considère que c'est du texte. Clique sur la cellule et ajoute = au tout début."},
+    {q:"Comment calculer un pourcentage ?",a:"Pour 20% de 500 : <code>=500*20%</code> ou <code>=500*0.2</code>. Pour la part de A1 dans B1 : <code>=A1/B1</code> puis formate la cellule en % avec le bouton % du ruban."},
+    {q:"Comment trouver le max ou min d'une liste ?",a:"<code>=MAX(A1:A10)</code> renvoie la valeur la plus grande. <code>=MIN(A1:A10)</code> renvoie la plus petite."},
+    {q:"Comment compter des cellules remplies ?",a:"<code>=NBVAL(A1:A10)</code> compte toutes les cellules non-vides. <code>=NB(A1:A10)</code> compte uniquement les cellules contenant des chiffres."},
+    {q:"Qu'est-ce qu'une plage de cellules ?",a:"Une plage c'est un groupe de cellules consécutives. On l'écrit avec les deux points : A1:A10 = toutes les cellules de A1 jusqu'à A10. B2:D5 = un rectangle de cellules de B2 à D5."}
   ]},
-  { cat: "Erreurs courantes", items: [
-    { q: "J'ai une erreur #VALEUR!, c'est quoi ?", a: "Excel ne peut pas faire le calcul parce qu'une cellule contient du texte là où il attend un chiffre. Vérifie que toutes les cellules dans ta formule contiennent bien des nombres." },
-    { q: "J'ai une erreur #REF!, c'est quoi ?", a: "Une cellule utilisée dans ta formule a été supprimée. Excel ne sait plus où chercher. Refais la formule en pointant sur les bonnes cellules." },
-    { q: "J'ai une erreur #DIV/0!, c'est quoi ?", a: "Ta formule essaie de diviser par zéro. Vérifie que la cellule diviseur n'est pas vide ou ne contient pas 0." },
-    { q: "Ma cellule affiche ##### au lieu du nombre, pourquoi ?", a: "La colonne est trop étroite pour afficher le nombre. Double-clique sur le bord droit de l'en-tête de colonne pour l'ajuster automatiquement." }
+  {cat:"Erreurs courantes",items:[
+    {q:"J'ai #VALEUR! dans ma cellule, c'est quoi ?",a:"Excel ne peut pas faire le calcul parce qu'une cellule contient du texte là où il attend un chiffre. Vérifie que toutes les cellules dans ta formule contiennent bien des nombres."},
+    {q:"J'ai #REF!, c'est quoi ?",a:"Une cellule utilisée dans ta formule a été supprimée. Excel ne sait plus où chercher. Refais la formule en pointant sur les bonnes cellules existantes."},
+    {q:"J'ai #DIV/0!, c'est quoi ?",a:"Ta formule essaie de diviser par zéro, ce qui est mathématiquement impossible. La cellule diviseur est vide ou contient 0."},
+    {q:"Ma cellule affiche ##### au lieu du nombre.",a:"La colonne est trop étroite pour afficher le nombre en entier. Double-clique sur le bord droit de l'en-tête de la colonne pour l'ajuster automatiquement."},
+    {q:"J'ai #N/A, c'est quoi ?",a:"#N/A signifie 'Non disponible'. Ça apparaît surtout avec RECHERCHEV quand la valeur cherchée n'existe pas dans le tableau. Tu peux le masquer avec =SIERREUR(ta_formule ; \"Non trouvé\")."}
   ]},
-  { cat: "Mise en forme", items: [
-    { q: "Comment mettre en couleur une cellule ?", a: "Sélectionne la cellule, puis dans l'onglet <b>Accueil</b>, clique sur la petite flèche à côté du pot de peinture (couleur de remplissage). Choisis ta couleur." },
-    { q: "Comment centrer du texte dans une cellule ?", a: "Sélectionne la cellule et appuie sur <code>Ctrl+E</code>, ou clique sur le bouton centrer dans l'onglet Accueil." },
-    { q: "Comment ajouter des bordures à un tableau ?", a: "Sélectionne toutes les cellules, puis dans l'onglet <b>Accueil</b>, clique sur la petite flèche du bouton bordures. Choisis <b>Toutes les bordures</b>." },
-    { q: "Comment fusionner plusieurs cellules en une seule ?", a: "Sélectionne les cellules à fusionner, puis dans l'onglet <b>Accueil</b>, clique sur <b>Fusionner et centrer</b>. Attention : cela supprime le contenu des cellules fusionnées sauf la première." }
+  {cat:"Mise en forme",items:[
+    {q:"Comment mettre en couleur une cellule ?",a:"Sélectionne la cellule → onglet <b>Accueil</b> → clique sur la flèche à côté du pot de peinture (Couleur de remplissage) → choisis ta couleur."},
+    {q:"Comment centrer du texte dans une cellule ?",a:"Sélectionne la cellule et appuie sur <code>Ctrl+E</code>, ou clique sur le bouton Centrer dans l'onglet Accueil (icône avec des lignes centrées)."},
+    {q:"Comment ajouter des bordures à un tableau ?",a:"Sélectionne tout le tableau → onglet <b>Accueil</b> → clique sur la flèche du bouton Bordures → choisir <b>Toutes les bordures</b>."},
+    {q:"Comment fusionner des cellules ?",a:"Sélectionne les cellules à fusionner → onglet <b>Accueil</b> → <b>Fusionner et centrer</b>. Attention : seul le contenu de la première cellule est conservé."}
   ]},
-  { cat: "Organisation", items: [
-    { q: "Comment trier des données de A à Z ?", a: "Clique dans la colonne à trier, puis dans l'onglet <b>Données</b>, clique sur <b>Trier de A à Z</b>. Tout le tableau se réorganise en suivant." },
-    { q: "Comment filtrer pour n'afficher que certaines lignes ?", a: "Clique dans ton tableau, puis dans l'onglet <b>Données</b>, clique sur <b>Filtrer</b>. Des petites flèches apparaissent dans les en-têtes — clique dessus pour choisir ce que tu veux afficher." },
-    { q: "Comment ajouter ou renommer une feuille ?", a: "En bas de l'écran, tu vois des onglets (Feuil1, Feuil2…). Clique sur le <b>+</b> pour ajouter une feuille. Double-clique sur le nom d'un onglet pour le renommer." },
-    { q: "Comment figer la première ligne ?", a: "Clique sur la cellule A2 (juste sous les en-têtes), puis dans l'onglet <b>Affichage</b>, clique sur <b>Figer les volets</b> puis <b>Figer la ligne supérieure</b>." }
+  {cat:"Organisation",items:[
+    {q:"Comment trier des données de A à Z ?",a:"Clique dans la colonne à trier → onglet <b>Données</b> → bouton <b>Trier de A à Z</b>. Tout le tableau se réorganise en gardant les lignes intactes."},
+    {q:"Comment filtrer pour n'afficher que certaines lignes ?",a:"Clique dans ton tableau → onglet <b>Données</b> → <b>Filtrer</b>. Des petites flèches apparaissent dans les en-têtes. Clique sur une flèche pour choisir ce que tu veux afficher."},
+    {q:"Comment ajouter ou renommer une feuille ?",a:"En bas de l'écran, clique sur le <b>+</b> pour ajouter une feuille. Double-clique sur le nom d'un onglet (ex: Feuil1) pour le renommer."},
+    {q:"Comment figer la première ligne pour qu'elle reste visible ?",a:"Clique sur la cellule A2 → onglet <b>Affichage</b> → <b>Figer les volets</b> → <b>Figer la ligne supérieure</b>. L'en-tête reste visible quand tu fais défiler."}
   ]}
 ];
 
-let cur = 0, curTab = 'lesson', done = new Set(), qAns = {}, openFaq = null;
+let cur=0, curTab='lesson', done=new Set(), quizStates={}, openFaq=null;
 
-function renderAll() {
-  const s = steps[cur];
-  document.getElementById('hsub').textContent = `Étape ${cur+1} sur ${steps.length} — ${s.label}`;
-  document.getElementById('pdots').innerHTML = steps.map((_,i) => `<div class="dot ${done.has(i)||i===cur?'done':''}"></div>`).join('');
-  document.getElementById('sidebar').innerHTML = steps.map((s,i) => `
-    <div class="nav-item ${i===cur?'active':''} ${done.has(i)?'done':''}" onclick="go(${i})">
-      <div class="nav-num">${done.has(i)?'✓':i+1}</div>
-      <div class="nav-label">${s.label}</div>
+function renderAll(){
+  const s=steps[cur];
+  document.getElementById('hsub').textContent=`Étape ${cur+1} sur ${steps.length} — ${s.label}`;
+  document.getElementById('pdots').innerHTML=steps.map((_,i)=>`<div class="dot ${done.has(i)||i===cur?'done':''}"></div>`).join('');
+  document.getElementById('sidebar').innerHTML=steps.map((st,i)=>`
+    <div class="ni ${i===cur?'active':''} ${done.has(i)?'done':''}" onclick="go(${i})">
+      <div class="nn">${done.has(i)?'✓':i+1}</div>
+      <div class="nl">${st.label}</div>
     </div>`).join('');
   renderPane();
 }
 
-function go(i) { cur = i; renderAll(); }
+function go(i){cur=i;renderAll();}
 
-function switchTab(t, el) {
-  curTab = t;
-  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+function switchTab(t,el){
+  curTab=t;
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
   el.classList.add('active');
   renderPane();
 }
 
-function renderPane() {
-  const pane = document.getElementById('pane');
-  if (curTab === 'lesson') pane.innerHTML = renderLesson();
-  else if (curTab === 'quiz') pane.innerHTML = renderQuiz();
-  else pane.innerHTML = renderFAQ();
-  if (curTab === 'lesson' && steps[cur].tryIt) initTry();
+function renderPane(){
+  const pane=document.getElementById('pane');
+  if(curTab==='lesson') pane.innerHTML=renderLesson();
+  else if(curTab==='quiz') pane.innerHTML=renderQuiz();
+  else pane.innerHTML=renderFAQ();
+  if(curTab==='lesson'&&steps[cur].tryIt) {}
 }
 
-function renderLesson() {
-  const s = steps[cur];
+/* LESSON */
+function renderLesson(){
+  const s=steps[cur];
   return `
     <div>
-      <div class="step-counter">Étape ${cur+1} / ${steps.length}</div>
-      <div class="lesson-heading">${s.heading}</div>
+      <div class="sc">Étape ${cur+1} / ${steps.length}</div>
+      <div class="lh">${s.heading}</div>
     </div>
-    <div class="body-text">${s.intro}</div>
+    <div class="bt">${s.intro}</div>
     ${renderVisual(s)}
-    ${s.tip ? `<div class="tip">${s.tip}</div>` : ''}
-    ${s.tryIt ? renderTry() : ''}
+    ${s.tip?`<div class="tip">${s.tip}</div>`:''}
+    ${s.tryIt?renderTry():''}
     <div class="btn-row">
-      ${cur > 0 ? `<button class="btn sec" onclick="go(${cur-1})">Précédent</button>` : ''}
-      ${cur < steps.length-1 ? `<button class="btn" onclick="go(${cur+1})">Étape suivante</button>` : '<div style="font-size:13px;color:#0F6E56;padding:4px 0;font-weight:500">Toutes les leçons terminées — consulte la FAQ pour aller plus loin.</div>'}
+      ${cur>0?`<button class="btn sec" onclick="go(${cur-1})">Précédent</button>`:''}
+      ${cur<steps.length-1?`<button class="btn" onclick="go(${cur+1})">Étape suivante</button>`:`<div style="font-size:13px;color:var(--gm);font-weight:600;padding:4px 0">Parcours terminé — consulte la FAQ pour aller encore plus loin.</div>`}
     </div>`;
 }
 
-function renderVisual(s) {
-  if (s.visual === 'intro') return `<table class="xgrid"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rh">1</td><td class="ac" style="font-weight:600">Prénom</td><td>Nom</td><td>Âge</td></tr><tr><td class="rh">2</td><td>Sophie</td><td>Martin</td><td>25</td></tr><tr><td class="rh">3</td><td>Lucas</td><td>Bernard</td><td>31</td></tr></table>`;
-  if (s.visual === 'cells') return `<table class="xgrid"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr><tr><td class="rh">1</td><td style="text-align:center;font-size:12px;color:#9ca3af">A1</td><td style="text-align:center;font-size:12px;color:#9ca3af">B1</td><td style="text-align:center;font-size:12px;color:#9ca3af">C1</td><td style="text-align:center;font-size:12px;color:#9ca3af">D1</td></tr><tr><td class="rh">2</td><td style="text-align:center;font-size:12px;color:#9ca3af">A2</td><td style="text-align:center;font-size:12px;color:#9ca3af">B2</td><td class="ac" style="text-align:center;font-size:12px;font-weight:600">C2</td><td style="text-align:center;font-size:12px;color:#9ca3af">D2</td></tr><tr><td class="rh">3</td><td style="text-align:center;font-size:12px;color:#9ca3af">A3</td><td style="text-align:center;font-size:12px;color:#9ca3af">B3</td><td style="text-align:center;font-size:12px;color:#9ca3af">C3</td><td style="text-align:center;font-size:12px;color:#9ca3af">D3</td></tr></table>`;
-  if (s.visual === 'typing') return `<table class="xgrid"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td class="ac">Fruits &nbsp;← tu tapes ici</td><td></td></tr><tr><td class="rh">2</td><td>Pomme</td><td style="font-size:12px;color:#9ca3af">← Entrée descend ici</td></tr><tr><td class="rh">3</td><td>Banane</td><td></td></tr><tr><td class="rh">4</td><td>Orange</td><td></td></tr></table>`;
-  if (s.visual === 'formula') return `<div style="margin-bottom:8px"><div class="sec-label">La formule à taper</div><div class="formula">=A1+A2</div></div><table class="xgrid"><tr><th></th><th>A</th></tr><tr><td class="rh">1</td><td>15</td></tr><tr><td class="rh">2</td><td>8</td></tr><tr><td class="rh">3</td><td class="fc">=A1+A2</td></tr><tr><td class="rh">4</td><td class="rc">23</td></tr></table>`;
-  if (s.visual === 'somme') return `<div style="display:flex;flex-direction:column;gap:9px;margin-bottom:10px"><div><div class="sec-label">Sans SOMME</div><div class="formula">=A1+A2+A3+A4+A5</div></div><div><div class="sec-label">Avec SOMME</div><div class="formula">=SOMME(A1:A5)</div></div></div><table class="xgrid"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td>100</td><td style="font-size:12px;color:#9ca3af">Janvier</td></tr><tr><td class="rh">2</td><td>85</td><td style="font-size:12px;color:#9ca3af">Février</td></tr><tr><td class="rh">3</td><td>120</td><td style="font-size:12px;color:#9ca3af">Mars</td></tr><tr><td class="rh">4</td><td>95</td><td style="font-size:12px;color:#9ca3af">Avril</td></tr><tr><td class="rh">5</td><td>110</td><td style="font-size:12px;color:#9ca3af">Mai</td></tr><tr><td class="rh">6</td><td class="fc">=SOMME(A1:A5)</td><td class="rc">510</td></tr></table>`;
-  if (s.visual === 'format') return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><div class="sec-label">Avant</div><table class="xgrid" style="width:100%"><tr><td>nom</td><td>ventes</td></tr><tr><td>alice</td><td>120</td></tr><tr><td>bob</td><td>95</td></tr></table></div><div><div class="sec-label">Après mise en forme</div><table class="xgrid" style="width:100%"><tr><td style="background:#E1F5EE;font-weight:600;color:#085041">Nom</td><td style="background:#E1F5EE;font-weight:600;color:#085041">Ventes</td></tr><tr><td>Alice</td><td>120</td></tr><tr><td>Bob</td><td>95</td></tr></table></div></div>`;
-  return '';
-}
-
-function renderTry() {
+function renderTry(){
   return `<div class="try-zone">
-    <div class="sec-label">Essaie toi-même</div>
-    <div style="font-size:13px;color:#6b7280;margin-bottom:9px">Clique sur une cellule et tape quelque chose, puis Entrée.</div>
+    <div class="sl">Essaie toi-même</div>
+    <div style="font-size:13px;color:var(--tm);margin-bottom:9px">Clique sur une cellule et tape quelque chose, puis Entrée.</div>
     <div class="tgrid">
       ${['','A','B','C'].map(h=>`<div class="tc h">${h}</div>`).join('')}
       ${[1,2,3].map(r=>`<div class="tc h">${r}</div>${['A','B','C'].map(c=>`<div class="tc e" contenteditable="true" id="tc${c}${r}" oninput="onTry()"></div>`).join('')}`).join('')}
@@ -326,63 +421,157 @@ function renderTry() {
   </div>`;
 }
 
-function initTry() {}
-
-function onTry() {
-  const n = ['A1','B1','C1','A2','B2','C2','A3','B3','C3'].filter(id => {
-    const el = document.getElementById('tc'+id); return el && el.textContent.trim();
-  }).length;
-  const fb = document.getElementById('tryfb');
-  if (!fb) return;
-  if (n === 0) fb.textContent = 'Commence à remplir les cellules.';
-  else if (n < 3) fb.textContent = 'Bien, continue.';
-  else fb.innerHTML = '<span style="color:#0F6E56;font-weight:600">Parfait — tu sais maintenant saisir des données dans Excel.</span>';
+function onTry(){
+  const n=['A1','B1','C1','A2','B2','C2','A3','B3','C3'].filter(id=>{const el=document.getElementById('tc'+id);return el&&el.textContent.trim();}).length;
+  const fb=document.getElementById('tryfb');
+  if(!fb)return;
+  if(n===0)fb.textContent='Commence à remplir les cellules.';
+  else if(n<3)fb.textContent='Bien, continue.';
+  else fb.innerHTML='<span style="color:var(--gm);font-weight:600">Parfait — tu sais maintenant saisir des données dans Excel.</span>';
 }
 
-function renderQuiz() {
-  const s = steps[cur], q = s.quiz, st = qAns[cur];
+/* VISUALS */
+function renderVisual(s){
+  if(s.visual==='intro') return `<table class="xg"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rh">1</td><td class="ac" style="font-weight:600">Prénom</td><td>Nom</td><td>Âge</td></tr><tr><td class="rh">2</td><td>Sophie</td><td>Martin</td><td>25</td></tr><tr><td class="rh">3</td><td>Lucas</td><td>Bernard</td><td>31</td></tr></table>`;
+  if(s.visual==='cells') return `<table class="xg"><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>${[1,2,3].map(r=>`<tr><td class="rh">${r}</td>${['A','B','C','D'].map(c=>`<td ${c==='C'&&r===2?'class="ac" style="text-align:center;font-weight:600"':'style="text-align:center;font-size:12px;color:#9ca3af"'}>${c}${r}</td>`).join('')}</tr>`).join('')}</table>`;
+  if(s.visual==='typing') return `<table class="xg"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td class="ac">Fruits &nbsp;← tu tapes ici</td><td></td></tr><tr><td class="rh">2</td><td>Pomme</td><td style="font-size:12px;color:#9ca3af">← Entrée descend ici</td></tr><tr><td class="rh">3</td><td>Banane</td><td></td></tr><tr><td class="rh">4</td><td>Orange</td><td></td></tr></table>`;
+  if(s.visual==='formula') return `<div style="margin-bottom:8px"><div class="sl">La formule à taper</div><div class="formula">=A1+A2</div></div><table class="xg"><tr><th></th><th>A</th></tr><tr><td class="rh">1</td><td>15</td></tr><tr><td class="rh">2</td><td>8</td></tr><tr><td class="rh">3</td><td class="fc">=A1+A2</td></tr><tr><td class="rh">4</td><td class="rc">23</td></tr></table>`;
+  if(s.visual==='somme') return `<div style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px"><div><div class="sl">Sans SOMME</div><div class="formula">=A1+A2+A3+A4+A5</div></div><div><div class="sl">Avec SOMME</div><div class="formula">=SOMME(A1:A5)</div></div></div><table class="xg"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td>100</td><td style="font-size:12px;color:#9ca3af">Janvier</td></tr><tr><td class="rh">2</td><td>85</td><td style="font-size:12px;color:#9ca3af">Février</td></tr><tr><td class="rh">3</td><td>120</td><td style="font-size:12px;color:#9ca3af">Mars</td></tr><tr><td class="rh">4</td><td>95</td><td style="font-size:12px;color:#9ca3af">Avril</td></tr><tr><td class="rh">5</td><td>110</td><td style="font-size:12px;color:#9ca3af">Mai</td></tr><tr><td class="rh">6</td><td class="fc">=SOMME(A1:A5)</td><td class="rc">510</td></tr></table>`;
+  if(s.visual==='format') return `<div class="two-col"><div><div class="sl">Avant</div><table class="xg" style="width:100%"><tr><td>nom</td><td>ventes</td></tr><tr><td>alice</td><td>120</td></tr><tr><td>bob</td><td>95</td></tr></table></div><div><div class="sl">Après mise en forme</div><table class="xg" style="width:100%"><tr><td class="hdr">Nom</td><td class="hdr">Ventes</td></tr><tr><td>Alice</td><td>120</td></tr><tr><td>Bob</td><td>95</td></tr></table></div></div>`;
+  if(s.visual==='si') return `<div><div class="sl">Exemple</div><div class="formula">=SI(B2>=10 ; "Admis" ; "Recalé")</div></div><table class="xg" style="margin-top:10px"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rh">1</td><td class="hdr">Élève</td><td class="hdr">Note</td><td class="hdr">Résultat</td></tr><tr><td class="rh">2</td><td>Marie</td><td>14</td><td class="rc">Admis</td></tr><tr><td class="rh">3</td><td>Paul</td><td>8</td><td style="color:#991b1b;background:#FEF2F2;font-weight:600">Recalé</td></tr><tr><td class="rh">4</td><td>Lea</td><td>10</td><td class="rc">Admis</td></tr></table>`;
+  if(s.visual==='moyenne') return `<div style="display:flex;flex-direction:column;gap:8px"><div><div class="sl">Moyenne</div><div class="formula">=MOYENNE(A1:A5)</div></div><div><div class="sl">Valeur minimale</div><div class="formula">=MIN(A1:A5)</div></div><div><div class="sl">Valeur maximale</div><div class="formula">=MAX(A1:A5)</div></div></div><table class="xg" style="margin-top:10px"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td>42</td><td></td></tr><tr><td class="rh">2</td><td>18</td><td></td></tr><tr><td class="rh">3</td><td>55</td><td></td></tr><tr><td class="rh">4</td><td>30</td><td></td></tr><tr><td class="rh">5</td><td>25</td><td></td></tr><tr><td class="rh">6</td><td class="fc">=MOYENNE(A1:A5)</td><td class="rc">34</td></tr><tr><td class="rh">7</td><td class="fc">=MIN(A1:A5)</td><td class="rc">18</td></tr><tr><td class="rh">8</td><td class="fc">=MAX(A1:A5)</td><td class="rc">55</td></tr></table>`;
+  if(s.visual==='filtrer') return `<table class="xg"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rh">1</td><td class="hdr">Prénom</td><td class="hdr">Ville</td><td class="hdr">Ventes</td></tr><tr><td class="rh">2</td><td>Marie</td><td class="ac">Paris</td><td>320</td></tr><tr><td class="rh" style="color:#9ca3af;font-style:italic">3</td><td style="color:#9ca3af;font-style:italic">Paul</td><td style="color:#9ca3af;font-style:italic">Lyon</td><td style="color:#9ca3af;font-style:italic">← masquée</td></tr><tr><td class="rh">4</td><td>Lea</td><td class="ac">Paris</td><td>415</td></tr></table><div style="font-size:12px;color:var(--tm);margin-top:6px">Filtre actif : Ville = Paris — la ligne Lyon est masquée mais pas supprimée</div>`;
+  if(s.visual==='graphique') return `<div style="display:flex;flex-direction:column;gap:6px"><div style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bgs)"><div style="font-weight:600;font-size:13px;width:130px">Courbe</div><div style="font-size:12px;color:var(--tm)">Évolution dans le temps (ventes mensuelles, températures…)</div></div><div style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bgs)"><div style="font-weight:600;font-size:13px;width:130px">Histogramme</div><div style="font-size:12px;color:var(--tm)">Comparer des catégories (ventes par produit, scores par équipe…)</div></div><div style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bgs)"><div style="font-weight:600;font-size:13px;width:130px">Secteurs</div><div style="font-size:12px;color:var(--tm)">Proportions d'un total (part de marché, répartition du budget…)</div></div><div style="display:flex;gap:10px;align-items:center;padding:8px 12px;border:1px solid var(--bd);border-radius:var(--rs);background:var(--bgs)"><div style="font-weight:600;font-size:13px;width:130px">Nuage de points</div><div style="font-size:12px;color:var(--tm)">Corrélations entre deux variables</div></div></div>`;
+  if(s.visual==='absolu') return `<table class="xg"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rh">1</td><td></td><td class="ac" style="font-weight:600">TVA : 20%</td><td></td></tr><tr><td class="rh">2</td><td>Produit A — 100€</td><td></td><td class="fc">=A2*$B$1</td></tr><tr><td class="rh">3</td><td>Produit B — 250€</td><td></td><td class="fc">=A3*$B$1</td></tr><tr><td class="rh">4</td><td>Produit C — 80€</td><td></td><td class="fc">=A4*$B$1</td></tr></table><div style="font-size:12px;color:var(--tm);margin-top:6px">$B$1 reste fixé sur le taux de TVA, quel que soit le produit</div>`;
+  if(s.visual==='nbsi') return `<div style="display:flex;flex-direction:column;gap:8px"><div><div class="sl">Compter les "Paris"</div><div class="formula">=NB.SI(B2:B5 ; "Paris")</div></div><div><div class="sl">Total des ventes de Paris</div><div class="formula">=SOMME.SI(B2:B5 ; "Paris" ; C2:C5)</div></div></div><table class="xg" style="margin-top:10px"><tr><th></th><th>A</th><th>B</th><th>C</th></tr><tr><td class="rh">1</td><td class="hdr">Prénom</td><td class="hdr">Ville</td><td class="hdr">Ventes</td></tr><tr><td class="rh">2</td><td>Marie</td><td>Paris</td><td>320</td></tr><tr><td class="rh">3</td><td>Paul</td><td>Lyon</td><td>180</td></tr><tr><td class="rh">4</td><td>Lea</td><td>Paris</td><td>415</td></tr><tr><td class="rh">5</td><td>Marc</td><td>Paris</td><td>290</td></tr><tr><td class="rh">6</td><td class="fc">=NB.SI(B2:B5;"Paris")</td><td></td><td class="rc">3</td></tr><tr><td class="rh">7</td><td class="fc">=SOMME.SI(B2:B5;"Paris";C2:C5)</td><td></td><td class="rc">1025</td></tr></table>`;
+  if(s.visual==='mfc') return `<table class="xg"><tr><th></th><th>A</th><th>B</th></tr><tr><td class="rh">1</td><td class="hdr">Vendeur</td><td class="hdr">Ventes</td></tr><tr><td class="rh">2</td><td>Marie</td><td style="background:#FEF2F2;color:#991b1b;font-weight:600;border:1px solid #FCA5A5">45</td></tr><tr><td class="rh">3</td><td>Paul</td><td style="background:#FFFBEB;color:#78350F;font-weight:600;border:1px solid #FCD34D">320</td></tr><tr><td class="rh">4</td><td>Lea</td><td class="rc">620</td></tr><tr><td class="rh">5</td><td>Marc</td><td style="background:#FFFBEB;color:#78350F;font-weight:600;border:1px solid #FCD34D">280</td></tr></table><div style="font-size:12px;color:var(--tm);margin-top:6px">Rouge : &lt; 100 &nbsp;|&nbsp; Orange : 100–500 &nbsp;|&nbsp; Vert : &gt; 500 — tout automatique !</div>`;
+  if(s.visual==='recherchev') return `<div><div class="sl">Chercher le prix du produit en A2</div><div class="formula">=RECHERCHEV(A2 ; D:F ; 2 ; 0)</div></div><table class="xg" style="margin-top:10px"><tr><th></th><th>A</th><th>B</th><th></th><th>D</th><th>E</th><th>F</th></tr><tr><td class="rh">1</td><td class="hdr">Code</td><td class="hdr">Prix trouvé</td><td></td><td class="hdr">Code</td><td class="hdr">Prix</td><td class="hdr">Stock</td></tr><tr><td class="rh">2</td><td class="ac">P003</td><td class="rc">25€</td><td></td><td>P001</td><td>12€</td><td>50</td></tr><tr><td class="rh">3</td><td></td><td></td><td></td><td>P002</td><td>8€</td><td>120</td></tr><tr><td class="rh">4</td><td></td><td></td><td></td><td>P003</td><td>25€</td><td>30</td></tr></table>`;
+  return '';
+}
+
+/* QUIZ */
+function renderQuiz(){
+  const s=steps[cur];
+  const qs=quizStates[cur]||{idx:0,answers:[],hints:[]};
+  if(!quizStates[cur]) quizStates[cur]=qs;
+
+  if(qs.idx>=s.quiz.length){
+    const score=qs.answers.filter((a,i)=>a===s.quiz[i].c).length;
+    const total=s.quiz.length;
+    const pct=Math.round(score/total*100);
+    let msg='';
+    if(pct===100) msg='Parfait ! Tu as tout bon. Tu peux passer à l\'étape suivante en toute confiance.';
+    else if(pct>=50) msg='Bien ! Relis les explications des questions ratées pour consolider.';
+    else msg='Continue, c\'est en pratiquant qu\'on apprend. Relis la leçon et réessaie le quiz.';
+    return `
+      <div>
+        <div class="sc">Quiz terminé — ${s.label}</div>
+        <div class="lh" style="font-size:17px;margin-top:2px">Résultat</div>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Score</div>
+        <div class="score-big">${score}/${total}</div>
+        <div class="score-label">${pct}% de bonnes réponses</div>
+        <div class="score-msg">${msg}</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn sec" onclick="resetQuiz()">Recommencer le quiz</button>
+        ${cur<steps.length-1?`<button class="btn" onclick="go(${cur+1})">Étape suivante</button>`:''}
+      </div>`;
+  }
+
+  const q=s.quiz[qs.idx];
+  const answered=qs.answers[qs.idx]!==undefined;
+  const showHint=qs.hints[qs.idx];
+  const letters=['A','B','C','D'];
+
   return `
     <div>
-      <div class="step-counter">Quiz — ${s.label}</div>
-      <div class="lesson-heading" style="font-size:17px;margin-top:2px">${s.heading}</div>
+      <div class="quiz-header">
+        <div class="sc">Quiz — ${s.label}</div>
+        <div class="quiz-progress">Question ${qs.idx+1} / ${s.quiz.length}</div>
+      </div>
+      <div class="quiz-score-bar"><div class="quiz-score-fill" style="width:${(qs.idx/s.quiz.length*100).toFixed(0)}%"></div></div>
     </div>
-    <div class="quiz-wrap">
-      <div class="quiz-q">${q.q}</div>
-      <div class="opts">${q.opts.map((o,i) => {
-        let c = ''; if (st !== undefined) { if (i === q.c) c = 'ok'; else if (i === st && i !== q.c) c = 'ko'; }
-        return `<button class="opt ${c}" onclick="ansQ(${cur},${i})" ${st!==undefined?'disabled':''}>${o}</button>`;
-      }).join('')}</div>
-      ${st !== undefined ? `<div class="fb ${st===q.c?'ok':'ko'}">${q.expl}</div>` : ''}
+    <div class="qwrap">
+      <div class="qbody">
+        <div class="qq">${q.q}</div>
+        ${!answered&&!showHint?`<span class="qhint" onclick="showHint(${cur},${qs.idx})">Voir un indice</span>`:''}
+        ${showHint&&!answered?`<div class="hint-box">Indice : ${q.hint}</div>`:''}
+        <div class="opts">
+          ${q.opts.map((opt,i)=>{
+            let cls='';
+            if(answered){
+              if(i===q.c) cls='ok';
+              else if(i===qs.answers[qs.idx]&&i!==q.c) cls='ko';
+            }
+            return `<button class="opt ${cls}" onclick="answerQ(${cur},${qs.idx},${i})" ${answered?'disabled':''}>
+              <div class="opt-letter">${letters[i]}</div>
+              <span>${opt}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+      ${answered?`
+        <div class="expl-box ${qs.answers[qs.idx]===q.c?'ok':'ko'}">
+          <div class="expl-title">${qs.answers[qs.idx]===q.c?'Correct ':'Pas tout à fait — '}</div>
+          ${q.expl}<br><br><span style="opacity:.8;font-size:12px">${q.why}</span>
+        </div>`:``}
     </div>
-    <div class="btn-row">
-      ${cur > 0 ? `<button class="btn sec" onclick="go(${cur-1})">Précédent</button>` : ''}
-      ${cur < steps.length-1 ? `<button class="btn" onclick="go(${cur+1})">Étape suivante</button>` : ''}
-    </div>`;
+    ${answered?`<div class="quiz-nav">
+      ${qs.idx+1<s.quiz.length
+        ?`<button class="btn" onclick="nextQuestion(${cur})">Question suivante</button>`
+        :`<button class="btn" onclick="finishQuiz(${cur})">Voir mon résultat</button>`}
+    </div>`:''}`;
 }
 
-function ansQ(si, oi) {
-  if (qAns[si] !== undefined) return;
-  qAns[si] = oi;
-  if (oi === steps[si].quiz.c) done.add(si);
+function showHint(si,qi){
+  if(!quizStates[si]) quizStates[si]={idx:0,answers:[],hints:[]};
+  quizStates[si].hints[qi]=true;
   renderPane();
 }
 
-function renderFAQ() {
-  return `<div class="faq-search"><input type="text" placeholder="Cherche une question… ex: sauvegarder, erreur, couleur" id="faq-input" oninput="filterFAQ(this.value)" /></div><div id="faq-list">${buildFAQ('')}</div>`;
+function answerQ(si,qi,oi){
+  const qs=quizStates[si];
+  if(qs.answers[qi]!==undefined) return;
+  qs.answers[qi]=oi;
+  if(oi===steps[si].quiz[qi].c) done.add(si);
+  renderPane();
+  renderAll();
 }
 
-function buildFAQ(q) {
-  const term = q.toLowerCase().trim();
-  let html = '', total = 0;
-  faqData.forEach(cat => {
-    const items = cat.items.filter(it => !term || it.q.toLowerCase().includes(term) || it.a.toLowerCase().includes(term));
-    if (!items.length) return;
-    total += items.length;
-    html += `<div class="faq-cat-label">${cat.cat}</div>`;
-    items.forEach((it, i) => {
-      const id = `${cat.cat}-${i}`;
-      const isOpen = openFaq === id;
-      html += `<div class="faq-item">
+function nextQuestion(si){
+  quizStates[si].idx++;
+  renderPane();
+}
+
+function finishQuiz(si){
+  quizStates[si].idx=steps[si].quiz.length;
+  renderPane();
+}
+
+function resetQuiz(){
+  quizStates[cur]={idx:0,answers:[],hints:[]};
+  renderPane();
+}
+
+/* FAQ */
+function renderFAQ(){
+  return `<div class="faq-search"><input type="text" placeholder="Cherche une question… ex: sauvegarder, erreur, couleur, formule" id="faq-input" oninput="filterFAQ(this.value)" /></div><div id="faq-list">${buildFAQ('')}</div>`;
+}
+
+function buildFAQ(q){
+  const term=q.toLowerCase().trim();
+  let html='',total=0;
+  faqData.forEach(cat=>{
+    const items=cat.items.filter(it=>!term||it.q.toLowerCase().includes(term)||it.a.toLowerCase().includes(term));
+    if(!items.length) return;
+    total+=items.length;
+    html+=`<div class="faq-cat-label">${cat.cat}</div>`;
+    items.forEach((it,i)=>{
+      const id=`${cat.cat}-${i}`;
+      const isOpen=openFaq===id;
+      html+=`<div class="faq-item">
         <div class="faq-q ${isOpen?'open':''}" onclick="toggleFAQ('${id}')">
           <span>${it.q}</span>
           <span class="faq-chev ${isOpen?'open':''}">▼</span>
@@ -391,19 +580,15 @@ function buildFAQ(q) {
       </div>`;
     });
   });
-  if (!total) html = `<div class="no-results">Aucun résultat pour "<b>${q}</b>". Essaie un autre mot.</div>`;
+  if(!total) html=`<div class="no-results">Aucun résultat pour "<b>${q}</b>". Essaie un autre mot.</div>`;
   return html;
 }
 
-function filterFAQ(v) {
-  openFaq = null;
-  document.getElementById('faq-list').innerHTML = buildFAQ(v);
-}
-
-function toggleFAQ(id) {
-  openFaq = openFaq === id ? null : id;
-  const inp = document.getElementById('faq-input');
-  document.getElementById('faq-list').innerHTML = buildFAQ(inp ? inp.value : '');
+function filterFAQ(v){openFaq=null;document.getElementById('faq-list').innerHTML=buildFAQ(v);}
+function toggleFAQ(id){
+  openFaq=openFaq===id?null:id;
+  const inp=document.getElementById('faq-input');
+  document.getElementById('faq-list').innerHTML=buildFAQ(inp?inp.value:'');
 }
 
 renderAll();
